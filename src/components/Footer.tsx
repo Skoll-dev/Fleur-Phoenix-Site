@@ -1,4 +1,8 @@
-export default function Footer() {
+interface FooterProps {
+  accentColor: string;
+}
+
+export default function Footer({ accentColor }: FooterProps) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Pour le moment, simple mailto
@@ -13,7 +17,7 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contact" className="py-12" style={{ backgroundColor: '#1a1a1a', borderTop: '2px solid #353535', color: '#e8e8e8' }}>
+    <footer id="contact" className="py-12 transition-all duration-500" style={{ backgroundColor: 'rgba(26, 26, 26, 0.88)', backdropFilter: 'blur(8px)', borderTop: `2px solid ${accentColor}40`, color: '#e8e8e8' }}>
       <div className="container mx-auto px-8">
         <h2 className="text-4xl md:text-5xl font-light tracking-wide text-center mb-16" style={{ color: '#e8e8e8' }}>
           Nous Contacter
@@ -32,7 +36,7 @@ export default function Footer() {
                   name="nom"
                   required
                   className="w-full px-4 py-3 rounded-lg text-lg"
-                  style={{ backgroundColor: '#2f2f2f', color: '#e8e8e8', border: '1px solid #353535' }}
+                  style={{ backgroundColor: '#2f2f2f', color: '#e8e8e8', border: `1px solid ${accentColor}40` }}
                   placeholder="Votre nom"
                 />
               </div>
@@ -45,7 +49,7 @@ export default function Footer() {
                   name="email"
                   required
                   className="w-full px-4 py-3 rounded-lg text-lg"
-                  style={{ backgroundColor: '#2f2f2f', color: '#e8e8e8', border: '1px solid #353535' }}
+                  style={{ backgroundColor: '#2f2f2f', color: '#e8e8e8', border: `1px solid ${accentColor}40` }}
                   placeholder="votre.email@example.com"
                 />
               </div>
@@ -58,7 +62,7 @@ export default function Footer() {
                   name="sujet"
                   required
                   className="w-full px-4 py-3 rounded-lg text-lg"
-                  style={{ backgroundColor: '#2f2f2f', color: '#e8e8e8', border: '1px solid #353535' }}
+                  style={{ backgroundColor: '#2f2f2f', color: '#e8e8e8', border: `1px solid ${accentColor}40` }}
                   placeholder="Sujet de votre message"
                 />
               </div>
@@ -71,15 +75,15 @@ export default function Footer() {
                   required
                   rows={5}
                   className="w-full px-4 py-3 rounded-lg text-lg resize-none"
-                  style={{ backgroundColor: '#2f2f2f', color: '#e8e8e8', border: '1px solid #353535' }}
+                  style={{ backgroundColor: '#2f2f2f', color: '#e8e8e8', border: `1px solid ${accentColor}40` }}
                   placeholder="Votre message..."
                 />
               </div>
 
               <button 
                 type="submit"
-                className="w-full px-8 py-3 text-lg font-medium rounded-lg transition-all hover:scale-105"
-                style={{ backgroundColor: '#D86BA7', color: '#fff', boxShadow: '0 4px 6px rgba(0, 0, 0, 0.2)' }}
+                className="w-full px-8 py-3 text-lg font-medium rounded-lg transition-all hover:scale-105 duration-300"
+                style={{ backgroundColor: accentColor, color: '#fff', boxShadow: `0 4px 6px ${accentColor}40` }}
               >
                 Envoyer
               </button>

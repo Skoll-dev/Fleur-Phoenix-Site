@@ -1,4 +1,10 @@
-export default function Livres() {
+interface LivresProps {
+  accentColor: string;
+  seasonActive: 'tous' | 'printemps' | 'ete' | 'automne' | 'hiver';
+}
+
+export default function Livres({ accentColor, seasonActive }: LivresProps) {
+  const borderWidth = seasonActive !== 'tous' ? '4px' : '3px';
   const livres = [
     {
       id: 1,
@@ -24,7 +30,7 @@ export default function Livres() {
   ];
 
   return (
-    <section id="livres" className="py-20" style={{ backgroundColor: '#1f1f1f', margin: '20px', borderRadius: '10px', border: '2px solid #353535', color: '#e8e8e8' }}>
+    <section id="livres" className="py-20 transition-all duration-500" style={{ backgroundColor: 'rgba(31, 31, 31, 0.5)', backdropFilter: 'blur(4px)', margin: '20px', borderRadius: '10px', border: `${borderWidth} solid ${accentColor}30`, color: '#e8e8e8', boxShadow: `inset 0 1px 0 ${accentColor}10` }}>
       <div className="container mx-auto px-8">
         <h2 className="text-4xl md:text-5xl font-light tracking-wide text-center mb-4" style={{ color: '#e8e8e8' }}>Nos Livres</h2>
         <p className="text-center text-lg mb-16" style={{ color: '#a0a0a0' }}>
@@ -52,8 +58,8 @@ export default function Livres() {
                 </p>
                 <a 
                   href={livre.lien}
-                  className="inline-block px-8 py-2 text-lg font-medium rounded-lg transition-all hover:scale-105"
-                  style={{ backgroundColor: '#D86BA7', color: '#fff', boxShadow: '0 4px 6px rgba(0, 0, 0, 0.2)' }}
+                  className="inline-block px-8 py-2 text-lg font-medium rounded-lg transition-all hover:scale-105 duration-300"
+                  style={{ backgroundColor: accentColor, color: '#fff', boxShadow: `0 4px 6px ${accentColor}40` }}
                 >
                   Acheter
                 </a>

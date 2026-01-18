@@ -1,6 +1,10 @@
-export default function Header() {
+interface HeaderProps {
+  accentColor: string;
+}
+
+export default function Header({ accentColor }: HeaderProps) {
   return (
-    <header className="shadow-lg sticky top-0 z-40" style={{ backgroundColor: '#1a1a1a', borderBottom: '2px solid #353535' }}>
+    <header className="shadow-lg sticky top-0 z-40 transition-all duration-500" style={{ backgroundColor: 'rgba(26, 26, 26, 0.88)', backdropFilter: 'blur(8px)', borderBottom: `2px solid ${accentColor}40` }}>
       <div className="container mx-auto px-8 py-8 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-4">
@@ -15,16 +19,16 @@ export default function Header() {
 
         {/* Navigation Desktop */}
         <nav className="hidden md:flex gap-12">
-          <a href="#accueil" className="text-lg md:text-xl lg:text-2xl tracking-wide transition-colors hover:text-amber-200 font-medium pb-1 border-b-2" style={{ color: '#d0d0d0', borderBottomColor: '#D86BA7', textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)' }}>
+          <a href="#accueil" className="text-lg md:text-xl lg:text-2xl tracking-wide transition-colors hover:text-amber-200 font-medium pb-1 border-b-2" style={{ color: '#d0d0d0', borderBottomColor: accentColor, textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)' }}>
             Accueil
           </a>
-          <a href="#livres" className="text-lg md:text-xl lg:text-2xl tracking-wide transition-colors hover:text-amber-200 font-medium pb-1 border-b-2" style={{ color: '#d0d0d0', borderBottomColor: '#D86BA7', textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)' }}>
+          <a href="#livres" className="text-lg md:text-xl lg:text-2xl tracking-wide transition-colors hover:text-amber-200 font-medium pb-1 border-b-2" style={{ color: '#d0d0d0', borderBottomColor: accentColor, textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)' }}>
             Livres
           </a>
-          <a href="#boutique" className="text-lg md:text-xl lg:text-2xl tracking-wide transition-colors hover:text-amber-200 font-medium pb-1 border-b-2" style={{ color: '#d0d0d0', borderBottomColor: '#D86BA7', textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)' }}>
+          <a href="#boutique" className="text-lg md:text-xl lg:text-2xl tracking-wide transition-colors hover:text-amber-200 font-medium pb-1 border-b-2" style={{ color: '#d0d0d0', borderBottomColor: accentColor, textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)' }}>
             Boutique
           </a>
-          <a href="#contact" className="text-lg md:text-xl lg:text-2xl tracking-wide transition-colors hover:text-amber-200 font-medium pb-1 border-b-2" style={{ color: '#d0d0d0', borderBottomColor: '#D86BA7', textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)' }}>
+          <a href="#contact" className="text-lg md:text-xl lg:text-2xl tracking-wide transition-colors hover:text-amber-200 font-medium pb-1 border-b-2" style={{ color: '#d0d0d0', borderBottomColor: accentColor, textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)' }}>
             Contact
           </a>
         </nav>

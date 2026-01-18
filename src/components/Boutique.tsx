@@ -1,9 +1,18 @@
 import { useState } from 'react';
+import AddProductModal from './AddProductModal';
 
-export default function Boutique() {
+interface BoutiqueProps {
+  accentColor: string;
+  seasonActive: 'tous' | 'printemps' | 'ete' | 'automne' | 'hiver';
+  onSeasonChange: (season: 'tous' | 'printemps' | 'ete' | 'automne' | 'hiver') => void;
+}
+
+export default function Boutique({ accentColor, seasonActive, onSeasonChange }: BoutiqueProps) {
+  const borderWidth = seasonActive !== 'tous' ? '4px' : '3px';
   const [filtreCategorie, setFiltreCategorie] = useState('tous');
   const [filtreSaison, setFiltreSaison] = useState('tous');
   const [pageActuelle, setPageActuelle] = useState(1);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const PRODUITS_PAR_PAGE = 9;
 
   // Couleurs des saisons
@@ -71,12 +80,23 @@ export default function Boutique() {
   };
 
   return (
-    <section style={{ backgroundColor: '#1f1f1f' }} className="py-16 px-6 md:px-12 lg:px-20">
+    <section style={{ backgroundColor: 'rgba(31, 31, 31, 0.5)', backdropFilter: 'blur(4px)', border: `${borderWidth} solid ${accentColor}30`, boxShadow: `inset 0 1px 0 ${accentColor}10`, borderRadius: '10px', margin: '20px' }} className="py-16 px-6 md:px-12 lg:px-20 transition-all duration-500">
       <div className="max-w-7xl mx-auto">
-        {/* Titre */}
-        <h2 className="text-4xl md:text-5xl font-bold mb-12" style={{ color: '#e8e8e8' }}>Boutique</h2>
-
-        {/* Filtres */}
+        {/* Titre et Bouton Ajouter */}
+        <div className="flex justify-between items-center mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold" style={{ color: '#e8e8e8' }}>Boutique</h2>
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="px-6 py-2 rounded transition-all duration-300 hover:scale-105 font-medium"
+            style={{
+              backgroundColor: accentColor,
+              color: '#0f0f0f',
+              boxShadow: `0 4px 6px ${accentColor}40`
+            }}
+          >
+            + Ajouter un produit
+          </button>
+        </div>
         <div className="mb-8 space-y-4">
           {/* Filtre Catégories */}
           <div>
@@ -90,10 +110,12 @@ export default function Boutique() {
                     setPageActuelle(1);
                   }}
                   style={{
-                    backgroundColor: filtreCategorie === cat.id ? '#D86BA7' : '#1a1a1a',
+                    backgroundColor: filtreCategorie === cat.id ? accentColor : '#1a1a1a',
                     color: filtreCategorie === cat.id ? '#0f0f0f' : '#d0d0d0',
-                    borderColor: '#D86BA7',
-                    borderWidth: '1px'
+                    borderColor: accentColor,
+                    borderWidth: '1px',
+                    boxShadow: filtreCategorie === cat.id ? `0 0 8px ${accentColor}40` : 'none',
+                    transition: 'all 0.3s ease'
                   }}
                   className="px-4 py-2 rounded transition-all duration-200 hover:scale-105"
                 >
@@ -113,12 +135,15 @@ export default function Boutique() {
                   onClick={() => {
                     setFiltreSaison(saison.id);
                     setPageActuelle(1);
+                    onSeasonChange(saison.id as 'tous' | 'printemps' | 'ete' | 'automne' | 'hiver');
                   }}
                   style={{
                     backgroundColor: filtreSaison === saison.id ? saison.couleur : '#1a1a1a',
                     color: filtreSaison === saison.id ? '#0f0f0f' : '#d0d0d0',
                     borderColor: saison.couleur,
-                    borderWidth: '1px'
+                    borderWidth: '1px',
+                    boxShadow: filtreSaison === saison.id ? `0 0 12px ${saison.couleur}40` : 'none',
+                    transition: 'all 0.3s ease'
                   }}
                   className="px-4 py-2 rounded transition-all duration-200 hover:scale-105"
                 >
@@ -133,11 +158,16 @@ export default function Boutique() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {produitsAffichés.map((produit) => {
             const couleurSaison = saisons.find(s => s.id === produit.saison)?.couleur || '#D86BA7';
+            const shadowColor = seasonActive === 'tous' ? 'rgba(0, 0, 0, 0.3)' : `${accentColor}40`;
             return (
               <div 
                 key={produit.id} 
-                className="flex flex-col rounded-lg overflow-hidden transition-transform hover:scale-105"
-                style={{ backgroundColor: '#2f2f2f', boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)' }}
+                className="flex flex-col rounded-lg overflow-hidden transition-all hover:scale-105"
+                style={{ 
+                  backgroundColor: '#2f2f2f', 
+                  boxShadow: seasonActive === 'tous' ? '0 4px 8px rgba(0, 0, 0, 0.3)' : `0 4px 12px ${accentColor}50, 0 1px 3px rgba(0, 0, 0, 0.2)`,
+                  transition: 'all 0.5s ease'
+                }}
               >
                 {/* Image du produit */}
                 <img 
@@ -192,7 +222,7 @@ export default function Boutique() {
               onClick={() => handleChangerPage(pageActuelle - 1)}
               disabled={pageActuelle === 1}
               className="px-6 py-2 rounded-lg font-light transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ backgroundColor: pageActuelle === 1 ? '#353535' : '#D86BA7', color: '#fff' }}
+              style={{ backgroundColor: pageActuelle === 1 ? '#353535' : accentColor, color: '#fff' }}
             >
               ← Précédent
             </button>
@@ -204,9 +234,11 @@ export default function Boutique() {
                   onClick={() => handleChangerPage(page)}
                   className="w-10 h-10 rounded-lg font-light transition-all hover:scale-110"
                   style={{
-                    backgroundColor: pageActuelle === page ? '#D86BA7' : '#353535',
-                    color: pageActuelle === page ? '#fff' : '#d0d0d0',
-                    border: pageActuelle === page ? '1px solid #D86BA7' : '1px solid #353535'
+                    backgroundColor: pageActuelle === page ? accentColor : '#353535',
+                    color: pageActuelle === page ? '#000' : '#d0d0d0',
+                    border: pageActuelle === page ? `1px solid ${accentColor}` : '1px solid #353535',
+                    boxShadow: pageActuelle === page ? `0 0 8px ${accentColor}40` : 'none',
+                    transition: 'all 0.3s ease'
                   }}
                 >
                   {page}
@@ -218,13 +250,20 @@ export default function Boutique() {
               onClick={() => handleChangerPage(pageActuelle + 1)}
               disabled={pageActuelle === totalPages}
               className="px-6 py-2 rounded-lg font-light transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ backgroundColor: pageActuelle === totalPages ? '#353535' : '#D86BA7', color: '#fff' }}
+              style={{ backgroundColor: pageActuelle === totalPages ? '#353535' : accentColor, color: '#fff' }}
             >
               Suivant →
             </button>
           </div>
         )}
       </div>
+
+      {/* Modal Ajouter Produit */}
+      <AddProductModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)}
+        accentColor={accentColor}
+      />
     </section>
   );
 }
