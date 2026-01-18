@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import AddProductModal from './AddProductModal';
+import { getContrastText } from '../App';
 
 interface BoutiqueProps {
   accentColor: string;
   seasonActive: 'tous' | 'printemps' | 'ete' | 'automne' | 'hiver';
   onSeasonChange: (season: 'tous' | 'printemps' | 'ete' | 'automne' | 'hiver') => void;
+  isDarkMode: boolean;
 }
 
-export default function Boutique({ accentColor, seasonActive, onSeasonChange }: BoutiqueProps) {
+export default function Boutique({ accentColor, seasonActive, onSeasonChange, isDarkMode }: BoutiqueProps) {
   const borderWidth = seasonActive !== 'tous' ? '4px' : '3px';
   const [filtreCategorie, setFiltreCategorie] = useState('tous');
   const [filtreSaison, setFiltreSaison] = useState('tous');
@@ -80,17 +82,17 @@ export default function Boutique({ accentColor, seasonActive, onSeasonChange }: 
   };
 
   return (
-    <section style={{ backgroundColor: 'rgba(31, 31, 31, 0.5)', backdropFilter: 'blur(4px)', border: `${borderWidth} solid ${accentColor}30`, boxShadow: `inset 0 1px 0 ${accentColor}10`, borderRadius: '10px', margin: '20px' }} className="py-16 px-6 md:px-12 lg:px-20 transition-all duration-500">
+    <section style={{ backgroundColor: isDarkMode ? 'rgba(31, 31, 31, 0.5)' : (seasonActive === 'printemps' ? 'rgba(255, 240, 245, 0.7)' : seasonActive === 'ete' ? 'rgba(255, 251, 240, 0.7)' : seasonActive === 'automne' ? 'rgba(255, 245, 235, 0.7)' : seasonActive === 'hiver' ? 'rgba(240, 248, 255, 0.7)' : 'rgba(255, 250, 240, 0.7)'), backdropFilter: 'blur(4px)', border: `${borderWidth} solid ${accentColor}30`, boxShadow: `inset 0 1px 0 ${accentColor}10`, borderRadius: '10px', margin: '20px' }} className="py-16 px-6 md:px-12 lg:px-20 transition-all duration-500">
       <div className="max-w-7xl mx-auto">
         {/* Titre et Bouton Ajouter */}
         <div className="flex justify-between items-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold" style={{ color: '#e8e8e8' }}>Boutique</h2>
+          <h2 className="text-4xl md:text-5xl font-bold" style={{ color: isDarkMode ? '#e8e8e8' : '#1a1a1a' }}>Boutique</h2>
           <button
             onClick={() => setIsModalOpen(true)}
             className="px-6 py-2 rounded transition-all duration-300 hover:scale-105 font-medium"
             style={{
               backgroundColor: accentColor,
-              color: '#0f0f0f',
+              color: getContrastText(accentColor),
               boxShadow: `0 4px 6px ${accentColor}40`
             }}
           >
@@ -100,7 +102,7 @@ export default function Boutique({ accentColor, seasonActive, onSeasonChange }: 
         <div className="mb-8 space-y-4">
           {/* Filtre Catégories */}
           <div>
-            <p className="mb-3" style={{ color: '#a0a0a0' }}>Catégories:</p>
+            <p className="mb-3" style={{ color: isDarkMode ? '#a0a0a0' : '#666' }}>Catégories:</p>
             <div className="flex flex-wrap gap-2">
               {categories.map(cat => (
                 <button
@@ -110,8 +112,8 @@ export default function Boutique({ accentColor, seasonActive, onSeasonChange }: 
                     setPageActuelle(1);
                   }}
                   style={{
-                    backgroundColor: filtreCategorie === cat.id ? accentColor : '#1a1a1a',
-                    color: filtreCategorie === cat.id ? '#0f0f0f' : '#d0d0d0',
+                    backgroundColor: filtreCategorie === cat.id ? accentColor : (isDarkMode ? '#1a1a1a' : '#f0f0f0'),
+                    color: filtreCategorie === cat.id ? getContrastText(accentColor) : (isDarkMode ? '#d0d0d0' : '#333'),
                     borderColor: accentColor,
                     borderWidth: '1px',
                     boxShadow: filtreCategorie === cat.id ? `0 0 8px ${accentColor}40` : 'none',
@@ -127,7 +129,7 @@ export default function Boutique({ accentColor, seasonActive, onSeasonChange }: 
 
           {/* Filtre Saisons */}
           <div>
-            <p className="mb-3" style={{ color: '#a0a0a0' }}>Saisons:</p>
+            <p className="mb-3" style={{ color: isDarkMode ? '#a0a0a0' : '#666' }}>Saisons:</p>
             <div className="flex flex-wrap gap-2">
               {saisons.map(saison => (
                 <button
@@ -138,8 +140,8 @@ export default function Boutique({ accentColor, seasonActive, onSeasonChange }: 
                     onSeasonChange(saison.id as 'tous' | 'printemps' | 'ete' | 'automne' | 'hiver');
                   }}
                   style={{
-                    backgroundColor: filtreSaison === saison.id ? saison.couleur : '#1a1a1a',
-                    color: filtreSaison === saison.id ? '#0f0f0f' : '#d0d0d0',
+                    backgroundColor: filtreSaison === saison.id ? saison.couleur : (isDarkMode ? '#1a1a1a' : '#f0f0f0'),
+                    color: filtreSaison === saison.id ? getContrastText(saison.couleur) : (isDarkMode ? '#d0d0d0' : '#333'),
                     borderColor: saison.couleur,
                     borderWidth: '1px',
                     boxShadow: filtreSaison === saison.id ? `0 0 12px ${saison.couleur}40` : 'none',
@@ -158,13 +160,25 @@ export default function Boutique({ accentColor, seasonActive, onSeasonChange }: 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {produitsAffichés.map((produit) => {
             const couleurSaison = saisons.find(s => s.id === produit.saison)?.couleur || '#D86BA7';
-            const shadowColor = seasonActive === 'tous' ? 'rgba(0, 0, 0, 0.3)' : `${accentColor}40`;
+            const buttonColor = seasonActive === 'tous' ? accentColor : accentColor;
+            const buttonTextColor = getContrastText(buttonColor);
+            const priceColor = accentColor;
+            
+            // Couleur de fond de la carte selon la saison
+            let cardBgColor = isDarkMode ? '#2f2f2f' : '#fafaf8';
+            if (!isDarkMode) {
+              if (produit.saison === 'printemps') cardBgColor = '#fff5fa';
+              else if (produit.saison === 'ete') cardBgColor = '#fffbf5';
+              else if (produit.saison === 'automne') cardBgColor = '#fffaf5';
+              else if (produit.saison === 'hiver') cardBgColor = '#f5f9ff';
+            }
+            
             return (
               <div 
                 key={produit.id} 
                 className="flex flex-col rounded-lg overflow-hidden transition-all hover:scale-105"
                 style={{ 
-                  backgroundColor: '#2f2f2f', 
+                  backgroundColor: cardBgColor, 
                   boxShadow: seasonActive === 'tous' ? '0 4px 8px rgba(0, 0, 0, 0.3)' : `0 4px 12px ${accentColor}50, 0 1px 3px rgba(0, 0, 0, 0.2)`,
                   transition: 'all 0.5s ease'
                 }}
@@ -179,25 +193,30 @@ export default function Boutique({ accentColor, seasonActive, onSeasonChange }: 
                 {/* Contenu du produit */}
                 <div className="p-6 flex flex-col flex-1">
                   <div className="flex gap-2 mb-3">
-                    <p className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: '#353535', color: '#d0d0d0' }}>
+                    <p className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: isDarkMode ? '#353535' : '#e8e8e8', color: isDarkMode ? '#d0d0d0' : '#555' }}>
                       {categories.find(c => c.id === produit.categorie)?.label}
                     </p>
-                    <p className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: couleurSaison, color: '#000' }}>
+                    <p className="text-xs px-3 py-1 rounded-full" style={{ backgroundColor: couleurSaison, color: getContrastText(couleurSaison) }}>
                       {saisons.find(s => s.id === produit.saison)?.label}
                     </p>
                   </div>
                   
-                  <h3 className="text-xl font-light mb-4" style={{ color: '#e8e8e8' }}>
+                  <h3 className="text-xl font-light mb-4" style={{ color: isDarkMode ? '#e8e8e8' : '#1a1a1a' }}>
                     {produit.titre}
                   </h3>
                   
                   <div className="flex items-center justify-between mt-auto">
-                    <span className="text-2xl font-light" style={{ color: couleurSaison }}>
+                    <span className="text-2xl font-light transition-colors duration-500" style={{ color: priceColor }}>
                       {produit.prix.toFixed(2)}€
                     </span>
                     <button 
-                      className="px-6 py-2 rounded-lg font-medium transition-all hover:scale-105"
-                      style={{ backgroundColor: couleurSaison, color: '#000', boxShadow: '0 4px 6px rgba(0, 0, 0, 0.2)' }}
+                      className="px-6 py-2 rounded-lg font-medium transition-all duration-500 hover:scale-105"
+                      style={{ 
+                        backgroundColor: buttonColor, 
+                        color: buttonTextColor, 
+                        boxShadow: `0 4px 6px ${accentColor}40`,
+                        border: 'none'
+                      }}
                     >
                       Acheter
                     </button>
@@ -222,7 +241,10 @@ export default function Boutique({ accentColor, seasonActive, onSeasonChange }: 
               onClick={() => handleChangerPage(pageActuelle - 1)}
               disabled={pageActuelle === 1}
               className="px-6 py-2 rounded-lg font-light transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ backgroundColor: pageActuelle === 1 ? '#353535' : accentColor, color: '#fff' }}
+              style={{ 
+                backgroundColor: pageActuelle === 1 ? '#353535' : accentColor, 
+                color: pageActuelle === 1 ? '#d0d0d0' : getContrastText(accentColor)
+              }}
             >
               ← Précédent
             </button>
@@ -234,9 +256,9 @@ export default function Boutique({ accentColor, seasonActive, onSeasonChange }: 
                   onClick={() => handleChangerPage(page)}
                   className="w-10 h-10 rounded-lg font-light transition-all hover:scale-110"
                   style={{
-                    backgroundColor: pageActuelle === page ? accentColor : '#353535',
-                    color: pageActuelle === page ? '#000' : '#d0d0d0',
-                    border: pageActuelle === page ? `1px solid ${accentColor}` : '1px solid #353535',
+                    backgroundColor: pageActuelle === page ? accentColor : (isDarkMode ? '#353535' : '#ddd'),
+                    color: pageActuelle === page ? getContrastText(accentColor) : (isDarkMode ? '#d0d0d0' : '#333'),
+                    border: pageActuelle === page ? `1px solid ${accentColor}` : `1px solid ${isDarkMode ? '#353535' : '#ddd'}`,
                     boxShadow: pageActuelle === page ? `0 0 8px ${accentColor}40` : 'none',
                     transition: 'all 0.3s ease'
                   }}
@@ -250,7 +272,10 @@ export default function Boutique({ accentColor, seasonActive, onSeasonChange }: 
               onClick={() => handleChangerPage(pageActuelle + 1)}
               disabled={pageActuelle === totalPages}
               className="px-6 py-2 rounded-lg font-light transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ backgroundColor: pageActuelle === totalPages ? '#353535' : accentColor, color: '#fff' }}
+              style={{ 
+                backgroundColor: pageActuelle === totalPages ? '#353535' : accentColor, 
+                color: pageActuelle === totalPages ? '#d0d0d0' : getContrastText(accentColor)
+              }}
             >
               Suivant →
             </button>

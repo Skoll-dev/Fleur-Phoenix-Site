@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { getContrastText } from '../App';
 
 interface AddProductModalProps {
   isOpen: boolean;
@@ -256,9 +257,10 @@ export default function AddProductModal({ isOpen, onClose, accentColor }: AddPro
             </button>
             <button
               type="submit"
-              className="flex-1 px-4 py-2 text-white rounded transition-all duration-300 hover:scale-105"
+              className="flex-1 px-4 py-2 rounded transition-all duration-300 hover:scale-105"
               style={{
                 backgroundColor: accentColor,
+                color: getContrastText(accentColor),
                 boxShadow: `0 4px 6px ${accentColor}40`
               }}
             >
